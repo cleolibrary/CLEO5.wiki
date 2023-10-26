@@ -1,5 +1,3 @@
-# CLEO Plugin API Functions
-
 ## Opcode Registration
 
 ### CLEO_RegisterOpcode
