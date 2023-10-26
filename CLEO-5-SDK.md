@@ -253,9 +253,10 @@ Retrieves a script texture by ID.
 ### CLEO_GetInternalAudioStream
 
 ```c
-
 HSTREAM WINAPI CLEO_GetInternalAudioStream(CRunningScript* thread, DWORD stream);
 ```
+
+Gets an internal audio stream.
 
 ### CLEO_Log
 
@@ -273,12 +274,6 @@ void WINAPI CLEO_RegisterCallback(eCallbackId id, void* func);
 ```
 
 Registers a callback function for a specific event identified by eCallbackId.
-
-### CLEO_GetInternalAudioStream
-```c
-HSTREAM WINAPI CLEO_GetInternalAudioStream(CRunningScript* thread, DWORD stream);
-```
-Gets an internal audio stream.
 
 ### CLEO_ResolvePath
 
