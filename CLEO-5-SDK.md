@@ -10,14 +10,6 @@ BOOL WINAPI CLEO_RegisterOpcode(WORD opcode, _pOpcodeHandler callback);
 
 Registers a custom CLEO opcode with the specified opcode value and handler function.
 
-### CLEO_RegisterCallback
-
-```c
-void WINAPI CLEO_RegisterCallback(eCallbackId id, void* func);
-```
-
-Registers a callback function for a specific event identified by eCallbackId.
-
 ## Custom Script Handling
 
 ### CLEO_CreateCustomScript
@@ -267,6 +259,24 @@ Retrieves a script texture by ID.
 HSTREAM WINAPI CLEO_GetInternalAudioStream(CRunningScript* thread, DWORD stream);
 ```
 
+### CLEO_Log
+
+```c
+void WINAPI CLEO_Log(eLogLevel level, const char* msg);
+```
+
+Adds a message to the log with the specified log level.
+
+
+### CLEO_RegisterCallback
+
+```c
+void WINAPI CLEO_RegisterCallback(eCallbackId id, void* func);
+```
+
+Registers a callback function for a specific event identified by eCallbackId.
+
+
 Gets an internal audio stream.
 
 ### CLEO_ResolvePath
@@ -277,11 +287,3 @@ void WINAPI CLEO_ResolvePath(CRunningScript* thread, char* inOutPath, DWORD path
 ```
 
 Converts a path to an absolute file system path.
-
-### CLEO_Log
-
-```c
-void WINAPI CLEO_Log(eLogLevel level, const char* msg);
-```
-
-Adds a message to the log with the specified log level.
