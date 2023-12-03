@@ -1,6 +1,7 @@
 CCleoInstance hooks some GTA SA function calls. Each hook is used internally by CLEO, then original function is called, so from perspective of application there is no change in behaviour.
 
 Certain functions were observed to be called when: 
+
 **OnScmInit1**
 * save load 
 * new game/mpack after another game was played before
