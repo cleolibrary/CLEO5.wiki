@@ -6,5 +6,19 @@ CLEO4 compatibility mode can be enabled by renaming script's filename extension 
 To enable legacy mode for **main.scm** modify property **MainScmLegacyMode** in configuration file **cleo\\.cleo_config.ini**.
 All scripts spawned from script in legacy mode will inherit same mode.
 
-# Changes in CLEO4 mode
-Using CLEO4 or older mode for script will disable multiple warning messages about non critical problems to be displayed on screen and logged into file.
+# Differences in CLEO4 compatibility mode
+Using CLEO4 mode for script will disable warning messages about non critical problems displayed on screen and logged into file.
+Opcode behavior changes:
+* disabled input/output parameter type validation used in most of CLEO opcodes (providing for example float value instead of integer will not be reported)
+* disabled check for past script end code execution (lack of **terminate_this_(custom)script** opcode)
+* disables ability to exit CLEO functions (0AB1) with **return** opcode (0051).
+* **cleo_return** - disabled warning about expected and returned argument count mismatch.
+* **load_audiostream** and **load_audiostream_with_3d_support** - created stream type is same as defined in **SA.Audio.ini** config file
+* **closefile** - disabled warning about invalid file handle
+* **get_int_from_ini_file** - on file error or missing key value 0x80000000 is returned. If key exists, but contains no valid number, condition result is set to true anyway and value 0 is returned.
+* **get_float_from_ini_file** - If key exists, but contains no valid number, condition result is set to true anyway and value 0.0 is returned.
+* **call_function**, **call_function_return**, **call_method** and **call_method_return** - mismatch in declared and provided input arguments count error is not displayed, missing values are replaced with zeros. String arguments are always passed as pointers to the variable carrying them.
+* **call_method** - allow 'struct' param to be 0, making it behave same as **call_function**
+* **scan_string** - disables target string variables size checks, allowing buffer overruns.
+
+
