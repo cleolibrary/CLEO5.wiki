@@ -3,7 +3,7 @@ However these features were not available in previous CLEO versions, so some scr
 
 # How to activate
 CLEO4 compatibility mode can be enabled by renaming script's filename extension from **.cs** to **.cs4**. 
-To enable legacy mode for **main.scm** modify property *MainScmLegacyMode* in configuration file **cleo\\.cleo_config.ini**.
+To enable legacy mode for **main.scm** modify property **MainScmLegacyMode** in configuration file **cleo\\.cleo_config.ini**.
 All scripts spawned from script in legacy mode will inherit same mode.
 
 # Changes in CLEO4 mode
