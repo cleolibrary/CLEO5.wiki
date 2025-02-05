@@ -1,5 +1,5 @@
 CLEO5 introduced multiple script error checks and validation mechanisms. It prevents faulty scripts from crashing the game and in many cases provides the only way for script developers to notice non critical bugs.
-However these features were not available in previous CLEO versions, so some scripts created with them may contain hidden mistakes. To keep such scripts working without reporting errors legacy compatibility modes were introduced.
+However these features were not available in previous CLEO versions, so some scripts created with them may contain hidden mistakes. To keep such scripts working, without showing error messages, legacy compatibility modes were introduced.
 
 # How to activate
 CLEO4 compatibility mode can be enabled by renaming script's filename extension from **.cs** to **.cs4**. 
