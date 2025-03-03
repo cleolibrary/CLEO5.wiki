@@ -18,7 +18,7 @@ Opcode behavior changes:
 * **get_int_from_ini_file** - on file error or missing key value 0x80000000 is returned. If key exists, but contains no valid number, condition result is set to true anyway and value 0 is returned.
 * **get_float_from_ini_file** - If key exists, but contains no valid number, condition result is set to true anyway and value 0.0 is returned.
 * **call_function**, **call_function_return**, **call_method** and **call_method_return** - mismatch in declared and provided input arguments count error is not displayed, missing values are replaced with zeros. String arguments are always passed as pointers to the variable carrying them.
-* **call_method** - allow 'struct' param to be 0, making it behave same as **call_function**
+* **call_method** and **call_method_return** - allow 'struct' param to be 0 or other invalid pointer, making it behave same as **call_function**/**call_function_return** with additional setting of ECX register
 * **scan_string** - disables target string variables size checks, allowing buffer overruns.
 
 
