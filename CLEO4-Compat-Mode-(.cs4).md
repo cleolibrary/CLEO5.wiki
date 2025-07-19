@@ -14,7 +14,7 @@ Opcode behavior changes:
 * [SCM Functions](https://library.sannybuilder.com/#/sa/script/extensions/CLEO/0AB1) can't exit with [RETURN](https://library.sannybuilder.com/#/sa/script/extensions/default/0051)
 * [CLEO_RETURN ](https://library.sannybuilder.com/#/sa/script/extensions/CLEO/0AB2) - no warning about expected and returned argument count mismatch.
 * **load_audiostream** and **load_audiostream_with_3d_support** - created stream type is same as defined in **SA.Audio.ini** config file
-* **closefile** - no warning if file handle is unknown or the file has been closed already
+* **close_file** - no warning if file handle is unknown or the file has been closed already
 * **get_int_from_ini_file** - on file error or missing key value 0x80000000 is returned. If key exists, but contains no valid number, condition result is set to true anyway and value 0 is returned.
 * **get_float_from_ini_file** - If key exists, but contains no valid number, condition result is set to true anyway and value 0.0 is returned.
 * **call_function**, **call_function_return**, **call_method** and **call_method_return** - mismatch in declared and provided input arguments count error is not displayed, missing values are replaced with zeros. String arguments are always passed as pointers to the variable carrying them.
