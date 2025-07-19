@@ -24,3 +24,7 @@ Opcode behavior changes:
 * WRITE_INT_TO_INI_FILE, WRITE_FLOAT_TO_INI_FILE, WRITE_STRING_TO_INI_FILE can be called with `key = 0` to delete the whole section from the INI file. Recommended way instead: [DELETE_SECTION_FROM_INI_FILE](https://library.sannybuilder.com/#/sa/script/extensions/ini/2800)
 * WRITE_STRING_TO_INI_FILE can be called with `value = 0` to delete the key from the INI file. Recommended way instead: [DELETE_KEY_FROM_INI_FILE](https://library.sannybuilder.com/#/sa/script/extensions/ini/2801)
 
+# Differences in CLEO3 compatibility mode
+* all differences of CLEO4 mode
+* **open_file** and all commands working with the file streams are implemented using GTA's internal methods
+
