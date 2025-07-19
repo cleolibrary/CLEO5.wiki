@@ -11,8 +11,8 @@ Using CLEO4 mode for script will disable warning messages about non critical pro
 Opcode behavior changes:
 * disabled input/output parameter type validation used in most of CLEO opcodes (providing for example float value instead of integer will not be reported)
 * disabled check for past script end code execution (lack of **terminate_this_(custom)script** opcode)
-* **[CLEO functions](https://library.sannybuilder.com/#/sa/script/extensions/CLEO/0AB1)** can not exit with **[return](https://library.sannybuilder.com/#/sa/script/extensions/default/0051)** command
-* **[cleo_return](https://library.sannybuilder.com/#/sa/script/extensions/CLEO/0AB2)** - no warning about expected and returned argument count mismatch.
+* **[CLEO functions](https://library.sannybuilder.com/#/sa/script/extensions/CLEO/0AB1)** can not exit with **return (0051)** command
+* **cleo_return** - no warning about expected and returned argument count mismatch.
 * **load_audiostream** and **load_audiostream_with_3d_support** - stream type is set to legacy type defined in **SA.Audio.ini** config file
 * **close_file** - no warning if file handle is unknown or the file has been closed already
 * **get_int_from_ini_file** - on file error or missing key value 0x80000000 is returned. If key exists, but contains no valid number, condition result is set to true anyway and value 0 is returned.
