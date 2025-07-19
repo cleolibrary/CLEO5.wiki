@@ -12,7 +12,7 @@ Opcode behavior changes:
 * disabled input/output parameter type validation used in most of CLEO opcodes (providing for example float value instead of integer will not be reported)
 * disabled check for past script end code execution (lack of **terminate_this_(custom)script** opcode)
 * [SCM Functions](https://library.sannybuilder.com/#/sa/script/extensions/CLEO/0AB1) can't exit with [RETURN](https://library.sannybuilder.com/#/sa/script/extensions/default/0051)
-* [CLEO_RETURN ](https://library.sannybuilder.com/#/sa/script/extensions/CLEO/0AB2) - no warning about expected and returned argument count mismatch.
+* **[cleo_return](https://library.sannybuilder.com/#/sa/script/extensions/CLEO/0AB2)** - no warning about expected and returned argument count mismatch.
 * **load_audiostream** and **load_audiostream_with_3d_support** - created stream type is same as defined in **SA.Audio.ini** config file
 * **close_file** - no warning if file handle is unknown or the file has been closed already
 * **get_int_from_ini_file** - on file error or missing key value 0x80000000 is returned. If key exists, but contains no valid number, condition result is set to true anyway and value 0 is returned.
@@ -21,8 +21,8 @@ Opcode behavior changes:
 * **call_function**, **call_function_return**, **call_method** and **call_method_return** - does not set command logical result
 * **call_method** and **call_method_return** - allow 'struct' param to be 0 or other invalid pointer, making it behave same as **call_function**/**call_function_return** with additional setting of ECX register
 * **scan_string** - disables target string variables size checks, allowing buffer overruns.
-* WRITE_INT_TO_INI_FILE, WRITE_FLOAT_TO_INI_FILE, WRITE_STRING_TO_INI_FILE can be called with `key = 0` to delete the whole section from the INI file. Recommended way instead: [DELETE_SECTION_FROM_INI_FILE](https://library.sannybuilder.com/#/sa/script/extensions/ini/2800)
-* WRITE_STRING_TO_INI_FILE can be called with `value = 0` to delete the key from the INI file. Recommended way instead: [DELETE_KEY_FROM_INI_FILE](https://library.sannybuilder.com/#/sa/script/extensions/ini/2801)
+* **write_int_to_ini_file**, **write_float_to_ini_file**, **write_string_to_ini_file** can be called with `key = 0` to delete the whole section from the INI file. Recommended way instead: **[delete_section_from_ini_file](https://library.sannybuilder.com/#/sa/script/extensions/ini/2800)**
+* **write_string_to_ini_file** can be called with `value = 0` to delete the key from the INI file. Recommended way instead: **[delete_key_from_ini_file](https://library.sannybuilder.com/#/sa/script/extensions/ini/2801)**
 
 # Differences in CLEO3 compatibility mode
 * all differences of CLEO4 mode
