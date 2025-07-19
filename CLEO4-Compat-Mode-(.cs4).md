@@ -22,4 +22,5 @@ Opcode behavior changes:
 * **scan_string** - disables target string variables size checks, allowing buffer overruns.
 * WRITE_INT_TO_INI_FILE, WRITE_FLOAT_TO_INI_FILE, WRITE_STRING_TO_INI_FILE can be called with `key = 0` to delete the whole section from the INI file. Recommended way instead: [DELETE_SECTION_FROM_INI_FILE](https://library.sannybuilder.com/#/sa/script/extensions/ini/2800)
 * WRITE_STRING_TO_INI_FILE can be called with `value = 0` to delete the key from the INI file. Recommended way instead: [DELETE_KEY_FROM_INI_FILE](https://library.sannybuilder.com/#/sa/script/extensions/ini/2801)
+* call function/method commands **0AA5-0AA7** do not set command logical result
 
