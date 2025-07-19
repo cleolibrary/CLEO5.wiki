@@ -20,6 +20,7 @@ Opcode behavior changes:
 * **call_function**, **call_function_return**, **call_method** and **call_method_return** - mismatch in declared and provided input arguments count error is not displayed, missing values are replaced with zeros. String arguments are always passed as pointers to the variable carrying them.
 * **call_function**, **call_function_return**, **call_method** and **call_method_return** - does not set command logical result
 * **call_method** and **call_method_return** - allow 'struct' param to be 0 or other invalid pointer, making it behave same as **call_function**/**call_function_return** with additional setting of ECX register
+* **read_string_from_file** - line feed characters are included at end of returned string
 * **scan_string** - disables target string variables size checks, allowing buffer overruns.
 * **write_int_to_ini_file**, **write_float_to_ini_file**, **write_string_to_ini_file** can be called with `key = 0` to delete the whole section from the INI file. Recommended way instead: **[delete_section_from_ini_file](https://library.sannybuilder.com/#/sa/script/extensions/ini/2800)**
 * **write_string_to_ini_file** can be called with `value = 0` to delete the key from the INI file. Recommended way instead: **[delete_key_from_ini_file](https://library.sannybuilder.com/#/sa/script/extensions/ini/2801)**
