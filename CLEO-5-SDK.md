@@ -16,7 +16,7 @@ The SDK uses a versioning system with main, major, and minor components:
 #define CLEO_VERSION_MINOR  0
 ```
 
-The combined version is calculated as: `(MAIN << 24) | (MAJOR << 16) | (MINOR << 8)`
+The combined version is calculated as: `0x05010000`
 
 ---
 
