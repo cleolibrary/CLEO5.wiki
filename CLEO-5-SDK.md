@@ -1,85 +1,72 @@
-# CLEO 5 SDK
 
-## Overview
 
 CLEO 5 is a library for Grand Theft Auto: San Andreas that allows developers to create custom scripts and extend the game's functionality. This documentation covers SDK for creating CLEO plugins.
 
 **Version:** 5.1.0  
-**Copyright:** © 2025 Seemann, Alien, Deji, Miran
 
-## Table of Contents
+
+# Table of Contents
 
 - [Version Information](#version-information)
 - [Enumerations](#enumerations)
   - [Version Enums](#version-enums)
+    - [eCLEO_Version](#ecleo_version)
+    - [eGameVersion](#egameversion)
   - [Data Types](#data-types)
+    - [eDataType](#edatatype)
+    - [eArrayDataType](#earraydatatype)
   - [Callbacks](#callbacks)
+    - [eCallbackId](#ecallbackid)
   - [Other Enums](#other-enums)
+    - [eLogLevel](#eloglevel)
+    - [OpcodeResult](#opcoderesult)
+    - [eLogicalOperation](#elogicaloperation)
 - [Constants](#constants)
+  - [String Length](#string-length)
+  - [Virtual Path Prefixes](#virtual-path-prefixes)
 - [Data Structures](#data-structures)
+  - [SCRIPT_VAR Union](#script_var-union)
+  - [StringList Structure](#stringlist-structure)
 - [CRunningScript Class](#crunningscript-class)
-  - [Status Methods](#status-methods)
-  - [Variable Access](#variable-access)
-  - [Script Control](#script-control)
-  - [Data Reading](#data-reading)
-  - [Type Checking](#type-checking-functions)
-  - [Type Conversion](#type-conversion-functions)
+  - [Class Members](#class-members)
+  - [Key Methods](#key-methods)
+    - [Status Methods](#status-methods)
+    - [Variable Access](#variable-access)
+    - [Script Control](#script-control)
+    - [Data Reading](#data-reading)
+    - [Type Checking Functions](#type-checking-functions)
+    - [Type Conversion Functions](#type-conversion-functions)
 - [SDK Functions](#sdk-functions)
   - [Core Functions](#core-functions)
-    - `CLEO_GetVersion()`
-    - `CLEO_GetVersionStr()`
-    - `CLEO_GetGameVersion()`
+    - [Version and System Information](#version-and-system-information)
   - [Opcode Functions](#opcode-functions)
-    - `CLEO_RegisterOpcode()`
-    - `CLEO_RegisterCommand()`
-    - `CLEO_CallNativeOpcode()`
+    - [Registration](#registration)
   - [Script Management](#script-management)
-    - `CLEO_IsScriptRunning()`
-    - `CLEO_GetScriptFilename()`
-    - `CLEO_GetScriptInfoStr()`
-    - `CLEO_CreateCustomScript()`
-    - `CLEO_TerminateScript()`
-    - `CLEO_GetScriptByName()`
+    - [Script Information](#script-information)
+    - [Script Creation and Control](#script-creation-and-control)
   - [Parameter Handling](#parameter-handling)
-    - Reading: `CLEO_GetIntOpcodeParam()`, `CLEO_GetFloatOpcodeParam()`, `CLEO_ReadStringOpcodeParam()`, `CLEO_RetrieveOpcodeParams()`
-    - Writing: `CLEO_SetIntOpcodeParam()`, `CLEO_SetFloatOpcodeParam()`, `CLEO_WriteStringOpcodeParam()`
-    - Peeking: `CLEO_PeekIntOpcodeParam()`, `CLEO_PeekFloatOpcodeParam()`
+    - [Reading Parameters](#reading-parameters)
+    - [Writing Parameters](#writing-parameters)
+    - [Peeking Parameters (Non-advancing)](#peeking-parameters-non-advancing)
   - [File System Functions](#file-system-functions)
-    - `CLEO_ResolvePath()`
-    - `CLEO_ListDirectory()`
-    - `CLEO_GetGameDirectory()`
-    - `CLEO_GetUserDirectory()`
   - [Utility Functions](#utility-functions)
-    - `CLEO_Log()`
-    - `CLEO_RegisterCallback()`
-    - `CLEO_UnregisterCallback()`
-    - `CLEO_StringListFree()`
+- [Usage Examples](#usage-examples)
+  - [Registering a Custom Opcode](#registering-a-custom-opcode)
+  - [Creating a Custom Script](#creating-a-custom-script)
+  - [Working with Callbacks](#working-with-callbacks)
 - [CLEO_Utils.h Helper Library](#cleo_utilsh-helper-library)
   - [Setup Requirements](#setup-requirements)
   - [Logging and Error Handling](#logging-and-error-handling)
-    - Macros: `TRACE()`, `LOG_WARNING()`, `SHOW_ERROR()`, `OPCODE_CONDITION_RESULT()`
   - [Opcode Parameter Macros](#opcode-parameter-macros)
-    - Inspection: `OPCODE_PEEK_PARAM_TYPE()`, `OPCODE_PEEK_VARARG_COUNT()`
-    - Reading: `OPCODE_READ_PARAM_*()` family
-    - Writing: `OPCODE_WRITE_PARAM_*()` family
   - [String Utilities](#string-utilities)
-    - `StringPrintf()`, `StringStartsWith()`, `StringEndsWith()`
-    - `StringSplit()`, `StringRemoveFormatting()`, `StringToLower()`
-    - `ScriptInfoStr()`
   - [File Path Utilities](#file-path-utilities)
-    - `FilepathNormalize()`, `FilepathRemoveParent()`
-    - `FilepathGetParent()`, `FilepathIsSafe()`
-    - `GetConfigFilename()`
   - [Validation Functions](#validation-functions)
-    - Handle validation: `IsObjectHandleValid()`, `IsPedHandleValid()`, `IsVehicleHandleValid()`
-    - Other: `IsPlayerIdValid()`, `IsLegacyScript()`, `PluginCheckCleoVersion()`
   - [Memory Utilities](#memory-utilities)
-    - `MemPatch` class, `MemPatchJump()`, `MemPatchCall()`
-    - `CreateStringList()`
+  - [Usage Examples](#usage-examples-1)
 
 ---
 
-## Version Information
+# Version Information
 
 The SDK uses a versioning system with main, major, and minor components:
 
@@ -93,11 +80,11 @@ The combined version is calculated as: `(MAIN << 24) | (MAJOR << 16) | (MINOR <<
 
 ---
 
-## Enumerations
+# Enumerations
 
-### Version Enums
+## Version Enums
 
-#### eCLEO_Version
+## eCLEO_Version
 
 Represents different CLEO versions for compatibility checking:
 
@@ -112,7 +99,7 @@ Represents different CLEO versions for compatibility checking:
 | `CLEO_VER_5`     | CLEO version 5.x (0x05000000)       |
 | `CLEO_VER_CUR`   | Current CLEO version                |
 
-#### eGameVersion
+## eGameVersion
 
 Identifies the game version:
 
@@ -126,9 +113,9 @@ Identifies the game version:
 | `GV_TOTAL` | Total number of versions        |
 | `GV_UNK`   | Unknown version (-1)            |
 
-### Data Types
+## Data Types
 
-#### eDataType
+## eDataType
 
 Operand types used in scripts:
 
@@ -156,7 +143,7 @@ Operand types used in scripts:
 | `DT_LVAR_STRING_ARRAY`    | 19    | Local long string array @v(,)     |
 | `DT_INVALID`              | 0xFF  | Invalid type (CLEO internal)      |
 
-#### eArrayDataType
+## eArrayDataType
 
 Array element types:
 
@@ -168,9 +155,9 @@ Array element types:
 | `ADT_STRING`    | 16-character string array element |
 | `ADT_NONE`      | No array type (0xFF)              |
 
-### Callbacks
+## Callbacks
 
-#### eCallbackId
+## eCallbackId
 
 Callback types for event handling:
 
@@ -193,9 +180,9 @@ Callback types for event handling:
 | `Log`                       | 12    | `void OnLog(eLogLevel level, const char* msg)`                                         | Log message event                           |
 | `MainWindowFocus`           | 13    | `void WINAPI OnMainWindowFocus(bool active)`                                           | Window focus changed                        |
 
-### Other Enums
+## Other Enums
 
-#### eLogLevel
+## eLogLevel
 
 Log severity levels:
 
@@ -206,7 +193,7 @@ Log severity levels:
 | `Debug`   | Debug mode/user traces |
 | `Default` | All log messages       |
 
-#### OpcodeResult
+## OpcodeResult
 
 Opcode execution results:
 
@@ -217,7 +204,7 @@ Opcode execution results:
 | `OR_CONTINUE`  | 0     | Continue execution  |
 | `OR_INTERRUPT` | 1     | Interrupt execution |
 
-#### eLogicalOperation
+## eLogicalOperation
 
 Logical operations for conditional expressions:
 
@@ -229,13 +216,13 @@ Logical operations for conditional expressions:
 
 ---
 
-## Constants
+# Constants
 
-### String Length
+## String Length
 
 - `MAX_STR_LEN`: Maximum string parameter length (0xFF = 255 characters)
 
-### Virtual Path Prefixes
+## Virtual Path Prefixes
 
 | Prefix       | Description                 |
 | ------------ | --------------------------- |
@@ -247,9 +234,9 @@ Logical operations for conditional expressions:
 
 ---
 
-## Data Structures
+# Data Structures
 
-### SCRIPT_VAR Union
+## SCRIPT_VAR Union
 
 A union for storing different parameter types:
 
@@ -268,7 +255,7 @@ union SCRIPT_VAR {
 };
 ```
 
-### StringList Structure
+## StringList Structure
 
 Container for string arrays:
 
@@ -281,11 +268,11 @@ struct StringList {
 
 ---
 
-## CRunningScript Class
+# CRunningScript Class
 
 The main class representing a running script instance.
 
-### Class Members
+## Class Members
 
 | Member               | Type              | Offset | Description                    |
 | -------------------- | ----------------- | ------ | ------------------------------ |
@@ -317,9 +304,9 @@ The main class representing a running script instance.
 
 ---
 
-### Key Methods
+## Key Methods
 
-#### Status Methods
+## Status Methods
 
 | Function | Description |
 |----------|-------------|
@@ -328,7 +315,7 @@ The main class representing a running script instance.
 | `bool IsMission()` | Check if script is a mission |
 | `bool IsCustom()` | Check if script is a CLEO script |
 
-#### Variable Access
+## Variable Access
 
 | Function | Description |
 |----------|-------------|
@@ -337,7 +324,7 @@ The main class representing a running script instance.
 | `void SetIntVar(int i, int v)` | Set integer variable value |
 | `void SetFloatVar(int i, float v)` | Set float variable value |
 
-#### Script Control
+## Script Control
 
 | Function | Description |
 |----------|-------------|
@@ -345,7 +332,7 @@ The main class representing a running script instance.
 | `OpcodeResult Suspend()` | Suspend script execution forever |
 | `void SetConditionResult(bool result)` | Set condition result |
 
-#### Data Reading
+## Data Reading
 
 | Function | Description |
 |----------|-------------|
@@ -354,7 +341,7 @@ The main class representing a running script instance.
 | `DWORD ReadDword()` | Read dword and advance pointer |
 | `eDataType PeekDataType()` | Peek next data type without advancing |
 
-#### Type Checking Functions
+## Type Checking Functions
 
 | Function                  | Description                                          |
 | ------------------------- | ---------------------------------------------------- |
@@ -365,7 +352,7 @@ The main class representing a running script instance.
 | `IsVariable(eDataType)`   | Check if type can carry int/float/pointer            |
 | `IsArray(eDataType)`      | Check if type is an array                            |
 
-#### Type Conversion Functions
+## Type Conversion Functions
 
 | Function                               | Description                                |
 | -------------------------------------- | ------------------------------------------ |
@@ -374,11 +361,11 @@ The main class representing a running script instance.
 
 ---
 
-## SDK Functions
+# SDK Functions
 
-### Core Functions
+## Core Functions
 
-#### Version and System Information
+## Version and System Information
 
 | Function | Description |
 |----------|-------------|
@@ -386,9 +373,9 @@ The main class representing a running script instance.
 | `LPCSTR WINAPI CLEO_GetVersionStr()` | Returns version string (e.g., "5.0.0-alpha.1") |
 | `eGameVersion WINAPI CLEO_GetGameVersion()` | Returns the detected game version |
 
-### Opcode Functions
+## Opcode Functions
 
-#### Registration
+## Registration
 
 | Function | Description |
 |----------|-------------|
@@ -396,9 +383,9 @@ The main class representing a running script instance.
 | `BOOL WINAPI CLEO_RegisterCommand(const char* commandName, CustomOpcodeHandler callback)` | Register a command by name (uses sa.json for opcode mapping) |
 | `OpcodeResult WINAPI CLEO_CallNativeOpcode(CRunningScript* script, WORD opcode)` | Call the original unhooked opcode handler |
 
-### Script Management
+## Script Management
 
-#### Script Information
+## Script Information
 
 | Function | Description |
 |----------|-------------|
@@ -406,7 +393,7 @@ The main class representing a running script instance.
 | `LPCSTR WINAPI CLEO_GetScriptFilename(const CRunningScript* thread)` | Get script filename (returns nullptr if invalid) |
 | `void WINAPI CLEO_GetScriptInfoStr(CRunningScript* thread, bool currLineInfo, char* buf, DWORD bufSize)` | Get formatted script information string |
 
-#### Script Creation and Control
+## Script Creation and Control
 
 | Function | Description |
 |----------|-------------|
@@ -414,9 +401,9 @@ The main class representing a running script instance.
 | `void WINAPI CLEO_TerminateScript(CRunningScript* thread)` | Terminate a running script |
 | `CRunningScript* WINAPI CLEO_GetScriptByName(const char* threadName, BOOL standardScripts, BOOL customScripts, DWORD resultIndex = 0)` | Find script by name (can be called multiple times for multiple results) |
 
-### Parameter Handling
+## Parameter Handling
 
-#### Reading Parameters
+## Reading Parameters
 
 | Function | Description |
 |----------|-------------|
@@ -425,7 +412,7 @@ The main class representing a running script instance.
 | `LPCSTR WINAPI CLEO_ReadStringOpcodeParam(CRunningScript* thread, char* buff = nullptr, int buffSize = 0)` | Read string parameter into buffer (null-terminated) |
 | `void WINAPI CLEO_RetrieveOpcodeParams(CRunningScript* thread, int count)` | Read multiple parameters into opcodeParams array |
 
-#### Writing Parameters
+## Writing Parameters
 
 | Function | Description |
 |----------|-------------|
@@ -433,14 +420,14 @@ The main class representing a running script instance.
 | `void WINAPI CLEO_SetFloatOpcodeParam(CRunningScript* thread, float value)` | Write float parameter |
 | `void WINAPI CLEO_WriteStringOpcodeParam(CRunningScript* thread, const char* str)` | Write string parameter |
 
-#### Peeking Parameters (Non-advancing)
+## Peeking Parameters (Non-advancing)
 
 | Function | Description |
 |----------|-------------|
 | `DWORD WINAPI CLEO_PeekIntOpcodeParam(CRunningScript* thread)` | Peek integer value without advancing script |
 | `float WINAPI CLEO_PeekFloatOpcodeParam(CRunningScript* thread)` | Peek float value without advancing script |
 
-### File System Functions
+## File System Functions
 
 | Function | Description |
 |----------|-------------|
@@ -449,7 +436,7 @@ The main class representing a running script instance.
 | `LPCSTR WINAPI CLEO_GetGameDirectory()` | Get absolute game directory path |
 | `LPCSTR WINAPI CLEO_GetUserDirectory()` | Get absolute user files directory path |
 
-### Utility Functions
+## Utility Functions
 
 | Function | Description |
 |----------|-------------|
@@ -462,7 +449,7 @@ The main class representing a running script instance.
 
 ## Usage Examples
 
-### Registering a Custom Opcode
+## Registering a Custom Opcode
 
 ```cpp
 OpcodeResult __stdcall MyOpcodeHandler(CRunningScript* script) {
@@ -482,7 +469,7 @@ OpcodeResult __stdcall MyOpcodeHandler(CRunningScript* script) {
 CLEO_RegisterOpcode(0x0DD0, MyOpcodeHandler);
 ```
 
-### Creating a Custom Script
+## Creating a Custom Script
 
 ```cpp
 CRunningScript* newScript = CLEO_CreateCustomScript(
@@ -496,7 +483,7 @@ if (newScript) {
 }
 ```
 
-### Working with Callbacks
+## Working with Callbacks
 
 ```cpp
 void WINAPI OnGameBegin(DWORD saveSlot) {
@@ -517,7 +504,7 @@ CLEO_RegisterCallback(eCallbackId::GameBegin, OnGameBegin);
 
 The `CLEO_Utils.h` header provides utility functions and macros to simplify CLEO plugin development with error handling, parameter validation, and common operations.
 
-### Setup Requirements
+## Setup Requirements
 
 To use `CLEO_Utils.h` in your CLEO plugin project, configure your build settings:
 
@@ -538,7 +525,7 @@ TARGET_NAME=R"($(TargetName))"
 
 **Note:** Depending on the functions used, you may need to add `CPools.cpp` from the GTA Plugin SDK to your project files.
 
-### Logging and Error Handling
+## Logging and Error Handling
 
 #### Basic Logging Macros
 
@@ -555,7 +542,7 @@ TARGET_NAME=R"($(TargetName))"
 OPCODE_CONDITION_RESULT(value)  // Set opcode's logical/condition result
 ```
 
-### Opcode Parameter Macros
+## Opcode Parameter Macros
 
 These macros simplify parameter handling in opcode implementations with automatic type validation and error handling. They expand to multiple lines, so cannot be used where single statements are expected (e.g., if conditions without braces).
 
@@ -647,7 +634,7 @@ OPCODE_WRITE_PARAM_STRING_INFO(info, value)  // Using StringParamBufferInfo
 OPCODE_WRITE_PARAM_PTR(value)
 ```
 
-### String Utilities
+## String Utilities
 
 #### String Manipulation Functions
 
@@ -661,7 +648,7 @@ OPCODE_WRITE_PARAM_PTR(value)
 | `void StringToLower(std::string& str)` | Convert string to lowercase |
 | `std::string ScriptInfoStr(CLEO::CRunningScript* thread)` | Get formatted script information string |
 
-### File Path Utilities
+## File Path Utilities
 
 #### Path Manipulation Functions
 
@@ -673,7 +660,7 @@ OPCODE_WRITE_PARAM_PTR(value)
 | `bool FilepathIsSafe(CLEO::CRunningScript* thread, const char* path)` | Verify path is within game directories |
 | `std::string GetConfigFilename()` | Get this plugin's config file path |
 
-### Validation Functions
+## Validation Functions
 
 #### Handle Validation
 
@@ -691,7 +678,7 @@ OPCODE_WRITE_PARAM_PTR(value)
 | `bool IsLegacyScript(CLEO::CRunningScript* thread)` | Check if script version is pre-CLEO 5 |
 | `bool PluginCheckCleoVersion()` | Verify CLEO version compatibility |
 
-### Memory Utilities
+## Memory Utilities
 
 #### Memory Patching
 
@@ -707,7 +694,7 @@ OPCODE_WRITE_PARAM_PTR(value)
 |----------|-------------|
 | `template<typename T> StringList CreateStringList(const T& container)` | Convert container of strings to CLEO StringList |
 
-### Usage Examples
+## Usage Examples
 
 #### Custom Opcode with Parameter Validation
 
@@ -789,3 +776,5 @@ OpcodeResult __stdcall opcode_PrintFormatted(CRunningScript* thread)
 - Memory addresses below 0x10000 are considered invalid (Windows reserved)
 
 ---
+
+**Copyright:** © 2025 Seemann, Alien, Deji, Miran
