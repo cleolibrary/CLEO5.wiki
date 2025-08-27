@@ -53,48 +53,6 @@ Identifies the game version:
 | `GV_TOTAL` | Total number of versions        |
 | `GV_UNK`   | Unknown version (-1)            |
 
-## Data Types
-
-### eDataType
-
-Operand types used in scripts:
-
-| Type                      | Value | Description                       |
-| ------------------------- | ----- | --------------------------------- |
-| `DT_END`                  | 0     | Variable arguments end marker     |
-| `DT_DWORD`                | 1     | 32-bit integer literal            |
-| `DT_VAR`                  | 2     | Global variable ($)               |
-| `DT_LVAR`                 | 3     | Local variable (@)                |
-| `DT_BYTE`                 | 4     | 8-bit integer literal             |
-| `DT_WORD`                 | 5     | 16-bit integer literal            |
-| `DT_FLOAT`                | 6     | 32-bit float literal              |
-| `DT_VAR_ARRAY`            | 7     | Global array $(,)                 |
-| `DT_LVAR_ARRAY`           | 8     | Local array @(,)                  |
-| `DT_TEXTLABEL`            | 9     | String up to 7 characters         |
-| `DT_VAR_TEXTLABEL`        | 10    | Global short string variable s$   |
-| `DT_LVAR_TEXTLABEL`       | 11    | Local short string variable @s    |
-| `DT_VAR_TEXTLABEL_ARRAY`  | 12    | Global short string array s$(,)   |
-| `DT_LVAR_TEXTLABEL_ARRAY` | 13    | Local short string array @s(,)    |
-| `DT_VARLEN_STRING`        | 14    | Variable-length string literal "" |
-| `DT_STRING`               | 15    | String up to 15 characters        |
-| `DT_VAR_STRING`           | 16    | Global long string variable v$    |
-| `DT_LVAR_STRING`          | 17    | Local long string variable @v     |
-| `DT_VAR_STRING_ARRAY`     | 18    | Global long string array v$(,)    |
-| `DT_LVAR_STRING_ARRAY`    | 19    | Local long string array @v(,)     |
-| `DT_INVALID`              | 0xFF  | Invalid type (CLEO internal)      |
-
-### eArrayDataType
-
-Array element types:
-
-| Type            | Description                       |
-| --------------- | --------------------------------- |
-| `ADT_INT`       | Integer array element             |
-| `ADT_FLOAT`     | Float array element               |
-| `ADT_TEXTLABEL` | 8-character string array element  |
-| `ADT_STRING`    | 16-character string array element |
-| `ADT_NONE`      | No array type (0xFF)              |
-
 ## Callbacks
 
 ### eCallbackId
