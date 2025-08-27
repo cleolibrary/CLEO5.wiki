@@ -644,7 +644,7 @@ OPCODE_WRITE_PARAM_PTR(value)
 | `bool StringStartsWith(const std::string_view str, const std::string_view prefix, bool caseSensitive = true)` | Check if string starts with prefix |
 | `bool StringEndsWith(const std::string_view str, const std::string_view suffix, bool caseSensitive = true)` | Check if string ends with suffix |
 | `void StringSplit(const std::string_view str, const std::string_view delimiters, std::vector<std::string>& output)` | Split string by delimiters into vector |
-| `void StringRemoveFormatting(std::string& str)` | Remove GTA text formatting sequences (e.g., ~r~, ~b~) |
+| `void StringRemoveFormatting(std::string& str)` | Remove GTA text formatting sequences (e.g., `~r~`, `~b~`) |
 | `void StringToLower(std::string& str)` | Convert string to lowercase |
 | `std::string ScriptInfoStr(CLEO::CRunningScript* thread)` | Get formatted script information string |
 
