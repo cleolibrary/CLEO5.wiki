@@ -152,7 +152,7 @@ Repeated loads append records to `CTheScripts::MissionCleanUp` which is fixed-si
 
 ### MissionCleanup Overflow
 
-If `CTheScripts::MissionCleanUp` contains a TXD record, skip appending a new record (allow one TXD record in the list).
+`LOAD_TEXTURE_DICTIONARY` / `REMOVE_TEXTURE_DICTIONARY` does not modify `CTheScripts::MissionCleanUp` array for .cm missions - textures unloaded on script/mission end.
 
 ### TXD Array Per Script
 
