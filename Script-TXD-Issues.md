@@ -176,6 +176,7 @@ Validate sprite indices: reject `LOAD_SPRITE` if index < 0 or >= 128 and return 
 
 ## Final Notes
 
-- works for legacy scripts that rely on `REMOVE_TEXTURE_DICTIONARY` to not free memory.
+- no behavior difference for .cs and .cs4
+- legacy scripts that rely on `REMOVE_TEXTURE_DICTIONARY` to not free memory will work
 - allows scripts to load and use multiple TXDs safely
 - prevents memory leaks, corruption, and use-after-free bugs.
