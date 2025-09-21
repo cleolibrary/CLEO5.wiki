@@ -94,8 +94,8 @@ DRAW_SPRITE 1 ...
 LOAD_TEXTURE_DICTIONARY 'LD_BEAT'
 LOAD_SPRITE 1 {spriteName} "DOWN"
 GET_TEXTURE_FROM_SPRITE 1 0@
-REMOVE_TEXTURE_DICTIONARY        ; frees/clears TXD and sprite data
-DRAW_TEXTURE_PLUS 0@ ...              ; use-after-free: 0@ now points at freed memory
+REMOVE_TEXTURE_DICTIONARY        // frees/clears TXD and sprite data
+DRAW_TEXTURE_PLUS 0@ ...         // use-after-free: 0@ now points at freed memory
 ```
 
 ⚠️ `DRAW_TEXTURE_PLUS` references freed memory → garbage rendering. ✅ Does not happen in CLEO 4 since `REMOVE_TEXTURE_DICTIONARY` does not free memory.
@@ -174,4 +174,8 @@ Runtime should validate duplicate loads: if the requested TXD is already on the 
 
 Validate sprite indices: reject `LOAD_SPRITE` if index < 0 or >= 128 and return an error.
 
+## Final Notes
 
+- works for legacy scripts that rely on `REMOVE_TEXTURE_DICTIONARY` to not free memory.
+- allows scripts to load and use multiple TXDs safely
+- prevents memory leaks, corruption, and use-after-free bugs.
