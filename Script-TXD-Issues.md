@@ -35,7 +35,7 @@ REMOVE_TEXTURE_DICTIONARY
 - `DRAW_SPRITE` uses the pointer stored in `CTheScripts::ScriptSprites` to render.
 
 * `REMOVE_TEXTURE_DICTIONARY` clears the active TXD and sprite slots
-  - `.cm` only: removes the corresponding records from `CTheScripts::MissionCleanUp`.
+  - `.cm` only: removes all TXD records from `CTheScripts::MissionCleanUp`.
   - it DOES NOT free memory in CLEO4.
 
 ## GET_TEXTURE_FROM_SPRITE
@@ -47,11 +47,11 @@ Example usage:
 ```
 LOAD_TEXTURE_DICTIONARY 'LD_BEAT'
 LOAD_SPRITE 1 {spriteName} "DOWN"
-GET_TEXTURE_FROM_SPRITE 1 0@   ; store pointer to sprite 1 in variable 0@
-DRAW_TEXTURE_PLUS 0@ ...             ; render via pointer stored in variable
+GET_TEXTURE_FROM_SPRITE 1 0@   // store pointer to sprite 1 in variable 0@
+DRAW_TEXTURE_PLUS 0@ ...       // render via pointer stored in variable
 ```
 
-`GET_TEXTURE_FROM_SPRITE` performs a shallow copy of the sprite pointer into the destination scalar variable (no ownership transfer)
+`GET_TEXTURE_FROM_SPRITE` performs a shallow copy of the sprite pointer into the destination variable (no ownership transfer)
 
 Use-after-free (UAF): because the pointer is a shallow reference into the active TXD, freeing or removing the TXD invalidates the stored pointer. This creates an easy-to-miss use-after-free when a script caches sprite pointers in variables and later calls `REMOVE_TEXTURE_DICTIONARY`.
 
@@ -61,8 +61,8 @@ UAF example:
 LOAD_TEXTURE_DICTIONARY 'LD_BEAT'
 LOAD_SPRITE 1 {spriteName} "DOWN"
 GET_TEXTURE_FROM_SPRITE 1 0@
-REMOVE_TEXTURE_DICTIONARY        ; frees/clears TXD and sprite data
-DRAW_TEXTURE_PLUS 0@ ...              ; use-after-free: 0@ now points at freed memory
+REMOVE_TEXTURE_DICTIONARY        // frees/clears TXD and sprite data
+DRAW_TEXTURE_PLUS 0@ ...         // use-after-free: 0@ now points at freed memory
 ```
 
 ## Scenarios
@@ -77,7 +77,7 @@ DRAW_SPRITE 1 ...
 
 ✅ valid render — TXD and sprite present. Texture memory is freed at script end or via `REMOVE_TEXTURE_DICTIONARY`.
 
-### Use-after-remove (dangling pointer) - (.CS or .CM)
+### Use-after-remove (dangling pointer)
 
 ```
 LOAD_TEXTURE_DICTIONARY 'LD_BEAT'
