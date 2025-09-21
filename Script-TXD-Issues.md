@@ -86,7 +86,7 @@ REMOVE_TEXTURE_DICTIONARY
 DRAW_SPRITE 1 ...
 ```
 
-⚠️ `DRAW_SPRITE` references freed memory → garbage rendering or crash. ✅ Does not happen in CLEO 4 since `REMOVE_TEXTURE_DICTIONARY` does not free memory.
+⚠️ `DRAW_SPRITE` references freed memory → garbage rendering. ✅ Does not happen in CLEO 4 since `REMOVE_TEXTURE_DICTIONARY` does not free memory.
 
 ### Use-after-remove via variable (UAF)
 
@@ -139,7 +139,7 @@ WHILE TRUE
 END
 ```
 
-Repeated loads append records to `CTheScripts::MissionCleanUp` which is fixed-size and append-only. If the list is exhausted, the runtime currently offers no safe failure mode and can corrupt memory or lose cleanup records.
+⚠️ Repeated loads append records to `CTheScripts::MissionCleanUp` which is fixed-size and append-only. If the list is exhausted, the runtime currently offers no safe failure mode and can corrupt memory or lose cleanup records.
 
 ## Root Issues
 
