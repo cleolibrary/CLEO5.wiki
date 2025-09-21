@@ -130,7 +130,7 @@ LOAD_SPRITE 10000 "DOWN"
 
 ⚠️ unchecked write may corrupt memory — unpredictable behavior.
 
-### CTheScripts::MissionCleanUp overflow (.cm)
+### CTheScripts::MissionCleanUp exhaustion (.cm)
 
 ```
 WHILE TRUE
@@ -139,18 +139,19 @@ WHILE TRUE
 END
 ```
 
-⚠️ Repeated loads append records to `CTheScripts::MissionCleanUp` which is fixed-size and append-only. If the list is exhausted, the runtime currently offers no safe failure mode and can corrupt memory or lose cleanup records.
+⚠️ Repeated loads use remaining empty records to `CTheScripts::MissionCleanUp` which is fixed-size and append-only. If the list is exhausted, the mission has no room for storing more items.
 
 ## Root Issues
 
 - `LOAD_TEXTURE_DICTIONARY` always allocates a new TXD → previous allocations are leaked if not freed.
 - Shallow-copy semantics: `LOAD_SPRITE`/`GET_TEXTURE_FROM_SPRITE` are pointers into TXD → freeing the TXD invalidates all copies.
-- Missing bounds checks: `CTheScripts::ScriptSprites` index writes and `CTheScripts::MissionCleanUp` appends lack capacity checks → memory corruption.
+- No bounds checks for `CTheScripts::ScriptSprites` index writes → memory corruption
+- No duplicate checks for `CTheScripts::MissionCleanUp` appends → memory exhaustion.
 - `REMOVE_TEXTURE_DICTIONARY` does not free memory in CLEO4 → memory leaks on repeated loads.
 
 ## Recommended Fixes
 
-### MissionCleanup Overflow
+### MissionCleanup exhaustion
 
 `LOAD_TEXTURE_DICTIONARY` / `REMOVE_TEXTURE_DICTIONARY` does not modify `CTheScripts::MissionCleanUp` array for .cm missions - textures unloaded on script/mission end.
 
