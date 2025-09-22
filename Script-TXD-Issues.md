@@ -173,7 +173,7 @@ Runtime should validate duplicate loads: if the requested TXD is already on the 
 
 ### Bounds Checks (nice-to-have)
 
-Validate sprite indices: reject `LOAD_SPRITE` if index < 0 or >= 128 and return an error.
+Validate sprite indices: reject `LOAD_SPRITE` if index < 1 or >= 128 and return an error.
 
 ## Final Notes
 
