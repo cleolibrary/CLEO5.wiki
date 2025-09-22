@@ -151,7 +151,7 @@ END
 
 ## Recommended Fixes
 
-### MissionCleanup exhaustion
+### MissionCleanup Exhaustion Prevention
 
 `LOAD_TEXTURE_DICTIONARY` / `REMOVE_TEXTURE_DICTIONARY` does not modify `CTheScripts::MissionCleanUp` array for .cm missions - textures unloaded on script/mission end.
 
@@ -167,7 +167,7 @@ Each script maintains its own array of loaded TXDs.
 - Guarantees no dangling TXD references when `REMOVE_TEXTURE_DICTIONARY` was never called.
 - Solves UAF (no frees until script end).
 
-### Loop / Memory Growth Issue
+### Loop / Memory Growth via de-duplication
 
 Runtime should validate duplicate loads: if the requested TXD is already on the list of loaded TXDs, skip the load.
 
