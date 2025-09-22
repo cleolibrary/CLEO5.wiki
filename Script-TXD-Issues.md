@@ -29,7 +29,7 @@ REMOVE_TEXTURE_DICTIONARY
     - max capacity is 75 records, no bounds checks.
 
 * `LOAD_SPRITE` stores texture pointer (shallow copy) in a fixed `CTheScripts::ScriptSprites` array
-  - max capacity is 128 sprites (0-127), no bounds checks.
+  - max capacity is 128 sprites (1-128), no bounds checks.
   - Since `CTheScripts::ScriptSprites` is shared, CLEO maintains a copy of the array per script and switches the active copy on script switch.
 
 - `DRAW_SPRITE` uses the pointer stored in `CTheScripts::ScriptSprites` to render.
@@ -173,7 +173,7 @@ Runtime should validate duplicate loads: if the requested TXD is already on the 
 
 ### Bounds Checks (nice-to-have)
 
-Validate sprite indices: reject `LOAD_SPRITE` if index < 1 or >= 128 and return an error.
+Validate sprite indices: reject `LOAD_SPRITE` if index < 1 or > 128 and return an error.
 
 ## Final Notes
 
