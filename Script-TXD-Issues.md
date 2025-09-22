@@ -151,7 +151,7 @@ END
 - No duplicate checks for `CTheScripts::MissionCleanUp` appends → memory exhaustion.
 - `REMOVE_TEXTURE_DICTIONARY` does not free memory in CLEO4 → memory leaks on repeated loads.
 
-## Recommended Fixes
+## Recommended Fixes (CLEO 5.2)
 
 ### MissionCleanup Exhaustion Prevention
 
