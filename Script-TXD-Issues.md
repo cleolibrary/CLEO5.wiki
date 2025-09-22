@@ -70,10 +70,14 @@ DRAW_TEXTURE_PLUS 0@ ...         // use-after-free: 0@ now points at freed memor
 ```
 LOAD_TEXTURE_DICTIONARY 'LD_BEAT'
 LOAD_SPRITE 1 {spriteName} "DOWN"
-DRAW_SPRITE 1 ...
+WHITE TRUE
+   WAIT 0
+   DRAW_SPRITE 1 ...
+END
+REMOVE_TEXTURE_DICTIONARY
 ```
 
-✅ valid render — TXD and sprite present. Texture memory is freed at script end or via `REMOVE_TEXTURE_DICTIONARY`.
+✅ valid render — TXD and sprite present. Texture memory is freed via `REMOVE_TEXTURE_DICTIONARY` (in CLEO 5.1)
 
 ### Use-after-remove (dangling pointer)
 
