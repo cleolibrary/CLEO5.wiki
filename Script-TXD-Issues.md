@@ -21,8 +21,6 @@ DRAW_SPRITE 1 {offsetLeft} $X {offsetTop} $Y {width} 20@ {height} 19@ {r} 128 {g
 REMOVE_TEXTURE_DICTIONARY
 ```
 
-### Notes:
-
 - `LOAD_TEXTURE_DICTIONARY` allocates new TXD object for the script.
   - previous TXD (if any) is leaked.
   - `.cm` only: appends additional record to `CTheScripts::MissionCleanUp`.
@@ -167,7 +165,7 @@ Each script maintains its own array of loaded TXDs.
 - Guarantees no dangling TXD references when `REMOVE_TEXTURE_DICTIONARY` was never called.
 - Solves UAF (no frees until script end).
 
-### Loop / Memory Growth via de-duplication
+### Loop / Memory Growth Via De-duplication
 
 Runtime should validate duplicate loads: if the requested TXD is already on the list of loaded TXDs, skip the load.
 
