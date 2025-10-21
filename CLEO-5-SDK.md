@@ -2,7 +2,7 @@
 
 CLEO 5 is a library for Grand Theft Auto: San Andreas that allows developers to create custom scripts and extend the game's functionality. This documentation covers SDK for creating CLEO plugins.
 
-**Version:** 5.1.0  
+**Version:** 5.2.0  
 
 ---
 
@@ -12,7 +12,7 @@ The SDK uses a versioning system with main, major, and minor components:
 
 ```cpp
 #define CLEO_VERSION_MAIN   5
-#define CLEO_VERSION_MAJOR  1
+#define CLEO_VERSION_MAJOR  2
 #define CLEO_VERSION_MINOR  0
 ```
 
@@ -279,7 +279,7 @@ The main class representing a running script instance.
 |----------|-------------|
 | `BOOL WINAPI CLEO_RegisterOpcode(WORD opcode, CustomOpcodeHandler callback)` | Register a custom opcode handler |
 | `BOOL WINAPI CLEO_RegisterCommand(const char* commandName, CustomOpcodeHandler callback)` | Register a command by name (uses sa.json for opcode mapping) |
-| `OpcodeResult WINAPI CLEO_CallNativeOpcode(CRunningScript* script, WORD opcode)` | Call the original unhooked opcode handler |
+| `OpcodeResult WINAPI CLEO_CallNativeOpcode(CRunningScript* script, WORD opcode)` | Call native opcode handler. Script's IP must point to parameter data. Returns execution result. |
 
 ## Script Management
 
