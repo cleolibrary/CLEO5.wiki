@@ -27,6 +27,7 @@
 | Float value | `50.0` | ✅`50`³ | ✅`50.0` | ✅`50` | ✅`50` | ✅`50.0` | ✅`50.0` |
 | Negative float | `-50.0` | ✅`-50`³ | ✅`-50.0` | ✅`-50` | ✅`-50` | ✅`-50.0` | ✅`-50.0` |
 
+³ Truncates decimal part (`strtol` stops at decimal point)    
 
 ## Failure Cases
 | Case | Input | CLEO4 INT | CLEO4 FLOAT | CLEO5 INT | CLEO5 INT (COMPAT) | CLEO5 FLOAT | CLEO5 FLOAT (COMPAT) |
@@ -34,27 +35,11 @@
 | File not found | N/A | ❌ `0x80000000` | ❌ skip | ❌ skip | ❌ `0x80000000` | ❌ skip | ❌ skip |
 | Invalid file (binary) | N/A | ❌ `0x80000000` | ❌ skip | ❌ skip | ❌ `0x80000000` | ❌ skip | ❌ skip |
 | Key not found | N/A | ❌ `0x80000000` | ❌ skip | ❌ skip | ❌ `0x80000000` | ❌ skip | ❌ skip |
-| Pure string | `value_one` | ✅`0` | ✅ `0.0`⁴ | ❌ skip | ✅ `0` | ❌ skip | ✅ `0.0` |
+| Pure string | `value_one` | ✅`0` | ✅ `0.0` | ❌ skip | ✅`0` | ❌ skip | ✅ `0.0` |
 | Hex integer | `0x42` | ✅ `66`¹ | ✅ `66.0` | ✅ `66` | ✅ `66` | ✅ `66.0` | ✅ `66.0` |
 | Mixed string | `12.3four` | ✅ `12` | ✅ `12.3` | ✅ `12` | ✅ `12` | ✅ `12.3` | ✅ `12.3` |
 
-¹ `GetPrivateProfileInt()` supports 0x prefix natively 
-³ Truncates decimal part (strtol stops at decimal point)  
-⁴ `atof()` returns 0.0 for non-numeric strings, but CLEO4 reports success (bug!)  
-⚠️ - difference in compatibility mode behavior compared to CLEO4
-
----
-
-## Key Differences
-
-| Aspect | CLEO4 | CLEO5 (DEFAULT) | CLEO5 (COMPAT) |
-|--------|-------|----------------|----------------------|
-| **Hex support (INT)** | ✅ Native via API | ✅ Manual 0x detection | ✅ Manual 0x detection |
-| **Hex support (FLOAT)** | ❌ Returns 0.0 | ✅ Converts hex→float | ✅ Converts hex→float |
-| **Invalid string (INT)** | Returns sentinel `0x80000000` | Skips param, preserves original | Returns `0x80000000` |
-| **Invalid string (FLOAT)** | Returns 0.0 (false positive!) | Skips param, preserves original | Returns `0.0` (compat) |
-| **Validation method** | Sentinel comparison | `end != str` check | Always succeeds if string read |
-| **Output on failure** | Writes sentinel/0 | Skips output param | Writes CLEO4-compatible value |
+¹ `GetPrivateProfileInt()` and `atof()` support 0x prefix natively (since C++11)    
 
 ---
 
@@ -62,7 +47,6 @@
 
 | Issue | CLEO4 | CLEO5 |
 |-------|-------|-------|
-| **Float reads invalid string as success** | ⚠️ Yes - `atof()` returns 0.0, condition = true | ✅ Fixed - checks if parsing consumed chars |
-| **Hex float parsing** | ⚠️ Broken - returns 0.0 | ✅ Fixed - explicit hex detection |
+| **Reads invalid string as success** | ⚠️ Returns 0, condition = true | ✅ Fixed - checks if parsing consumed chars |
 | **Value 0x80000000 ambiguity (INT)** | ⚠️ Can't distinguish from failure | ✅ Fixed - uses param skip for failures |
 | **Preserved original on failure** | ❌ No - overwrites with sentinel | ✅ Yes - skips param (default mode) |
