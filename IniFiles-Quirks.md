@@ -34,7 +34,7 @@
 | File not found | N/A | ❌ `0x80000000` | ❌ skip | ❌ skip | ❌ `0x80000000` | ❌ skip | ❌ skip |
 | Invalid file (binary) | N/A | ❌ `0x80000000` | ❌ skip | ❌ skip | ❌ `0x80000000` | ❌ skip | ❌ skip |
 | Key not found | N/A | ❌ `0x80000000` | ❌ skip | ❌ skip | ❌ `0x80000000` | ❌ skip | ❌ skip |
-| Pure string | `value_one` | ❌ `0` | ✅ `0.0`⁴ | ❌ skip | ⚠️✅ `0` | ❌ skip | ✅ `0.0` |
+| Pure string | `value_one` | ✅`0` | ✅ `0.0`⁴ | ❌ skip | ✅ `0` | ❌ skip | ✅ `0.0` |
 | Hex integer | `0x42` | ✅ `66`¹ | ✅ `0.0`² | ✅ `66` | ✅ `66` | ✅ `66.0` | ⚠️✅ `66.0` |
 | Mixed string | `12.3four` | ✅ `12` | ✅ `12.3` | ✅ `12` | ✅ `12` | ✅ `12.3` | ✅ `12.3` |
 
