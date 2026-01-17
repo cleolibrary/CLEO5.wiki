@@ -35,11 +35,10 @@
 | Invalid file (binary) | N/A | ❌ `0x80000000` | ❌ skip | ❌ skip | ❌ `0x80000000` | ❌ skip | ❌ skip |
 | Key not found | N/A | ❌ `0x80000000` | ❌ skip | ❌ skip | ❌ `0x80000000` | ❌ skip | ❌ skip |
 | Pure string | `value_one` | ✅`0` | ✅ `0.0`⁴ | ❌ skip | ✅ `0` | ❌ skip | ✅ `0.0` |
-| Hex integer | `0x42` | ✅ `66`¹ | ✅ `0.0`² | ✅ `66` | ✅ `66` | ✅ `66.0` | ⚠️✅ `66.0` |
+| Hex integer | `0x42` | ✅ `66`¹ | ✅ `66.0` | ✅ `66` | ✅ `66` | ✅ `66.0` | ✅ `66.0` |
 | Mixed string | `12.3four` | ✅ `12` | ✅ `12.3` | ✅ `12` | ✅ `12` | ✅ `12.3` | ✅ `12.3` |
 
-¹ `GetPrivateProfileInt()` supports 0x prefix natively  
-² `atof("0x42")` returns `0.0` - doesn't understand hex  
+¹ `GetPrivateProfileInt()` supports 0x prefix natively 
 ³ Truncates decimal part (strtol stops at decimal point)  
 ⁴ `atof()` returns 0.0 for non-numeric strings, but CLEO4 reports success (bug!)  
 ⚠️ - difference in compatibility mode behavior compared to CLEO4
