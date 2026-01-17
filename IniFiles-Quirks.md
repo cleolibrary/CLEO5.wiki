@@ -48,5 +48,5 @@
 | Issue | CLEO4 | CLEO5 |
 |-------|-------|-------|
 | **Reads invalid string as success** | ⚠️ Returns 0, condition = true | ✅ Skips param, condition = false |
-| **Value 0x80000000 ambiguity (INT)** | ⚠️ Can't distinguish from failure | ✅ Fixed - uses param skip for failures |
-| **Preserved original on failure** | ❌ No - overwrites with sentinel | ✅ Yes - skips param (default mode) |
+| **Value 0x80000000 ambiguity (INT)** | ⚠️ Condition = false | ✅ Condition = true |
+| **Preserved original on failure** (INT) | ❌ No - overwrites with sentinel | ✅ Yes - skips param (default mode) |
