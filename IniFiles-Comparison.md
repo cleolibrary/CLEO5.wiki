@@ -48,7 +48,7 @@
 
 ## Key Differences
 
-| Aspect | CLEO4 | CLEO5 (Modern) | CLEO5 (COMPAT) |
+| Aspect | CLEO4 | CLEO5 (DEFAULT) | CLEO5 (COMPAT) |
 |--------|-------|----------------|----------------------|
 | **Hex support (INT)** | ✅ Native via API | ✅ Manual 0x detection | ✅ Manual 0x detection |
 | **Hex support (FLOAT)** | ❌ Returns 0.0 | ✅ Converts hex→float | ✅ Converts hex→float |
@@ -66,4 +66,4 @@
 | **Float reads invalid string as success** | ⚠️ Yes - `atof()` returns 0.0, condition = true | ✅ Fixed - checks if parsing consumed chars |
 | **Hex float parsing** | ⚠️ Broken - returns 0.0 | ✅ Fixed - explicit hex detection |
 | **Value 0x80000000 ambiguity (INT)** | ⚠️ Can't distinguish from failure | ✅ Fixed - uses param skip for failures |
-| **Preserved original on failure** | ❌ No - overwrites with sentinel | ✅ Yes - skips param (modern mode) |
+| **Preserved original on failure** | ❌ No - overwrites with sentinel | ✅ Yes - skips param (default mode) |
