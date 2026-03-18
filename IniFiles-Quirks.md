@@ -50,3 +50,14 @@
 | **Reads invalid string as success** | ⚠️ Returns 0, condition = true | ✅ Skips param, condition = false |
 | **Value 0x80000000 ambiguity (INT)** | ⚠️ Condition = false | ✅ Condition = true |
 | **Preserved original on failure** (INT) | ❌ No - overwrites with sentinel | ✅ Yes - skips param (default mode) |
+
+
+## Mods with Known Issues
+
+SAxVCxLC — CJ starts with maximum stats.  
+Cause: Missing `UnlockedSA` parameter in `SAxVCxLC.ini` and no safeguard check in the mod code.  
+Fix: Add the following line to the INI file to disable the stat boost:  
+```
+UnlockedSA = 0
+```
+This restores normal stat progression.  
