@@ -183,3 +183,17 @@ Validate sprite indices: reject `LOAD_SPRITE` if index < 1 or > 128 and return a
 - legacy scripts that rely on `REMOVE_TEXTURE_DICTIONARY` to not free memory will work
 - allows scripts to load and use multiple TXDs safely
 - prevents memory leaks, corruption, and use-after-free bugs.
+
+
+## Mod Loader: why script TXDs can load the wrong file
+
+When CLEO 5.4.0 and Mod Loader are used together, script textures (sprites) can show as white/broken quads. A common example: weapon icons load, but nothing is visible — the loaded texture dictionary has no textures.
+
+### Why it happens
+
+Mod Loader has two separate systems that can serve the same TXD file:
+
+1. **Script textures (`std.sprites`)** — keeps a list of TXD files, sorted by file name. When two mods provide the same name, the file with higher priority wins. Old versions of this system only reacted when the game's own opcode `0x0390` handler opened the TXD. CLEO 4 uses that handler, so CLEO 4 got the correct file.
+2. **General file opening (`std.asi`)** — when a file is missing at the normal game path, it looks inside each mod folder, in folder order. The first folder that has the file wins. This is not always the same winner as system 1.
+
+CLEO 5 handles opcode `0x0390` inside its own plugin (`SA.Text.cleo`) and calls `CTxdStore::LoadTxd` directly. That call skips system 1 and goes to system 2 — so CLEO 5 can get a different file than CLEO 4 for the same TXD name. Result: white textures.
