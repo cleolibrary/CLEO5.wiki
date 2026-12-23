@@ -1,6 +1,6 @@
 # CLEO 5.6 Callback System
 
-## Purpose
+The goal of the callback system is to provide a way for plugins to react on events produced by the game or the CLEO core, as well as override the default behavior when needed.
 
 Callbacks have two distinct roles, each with its own callback ID:
 
