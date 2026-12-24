@@ -18,18 +18,11 @@ Callbacks have two distinct roles, each with its own callback ID:
 
 | Event | Before | ID | Role | After | ID | Role | Description |
 |---|---|---:|---|---|---:|---|---|
+| Game session end | `BeforeGameEnded` | 2 | listener | `AfterGameEnded` | 4 | listener | Game session is about to end / has ended and scripts are unloaded. Script pointers are no longer valid after `AfterGameEnded`. |
 | Game process | `BeforeGameProcessed` | 1 | listener | `AfterGameProcessed` | 14 | listener | Called once every frame before / after game logic processing. |
 | Game save | `BeforeGameSaved` | 17 | listener | `AfterGameSaved` | 18 | listener | Game save is about to be written / has been written. `saveSlot` is 0-based. |
 | Opcode execution | `BeforeOpcodeExecuted` | 8 | handler (+ listener 21) | `AfterOpcodeExecuted` | 9 | handler (+ listener 22) | Before: listeners then handlers; return other than `OR_NONE` to signal the opcode was handled in the callback. After: handlers then listeners; return other than `OR_NONE` to overwrite the original result; called even when Before handlers were skipped. |
 | Script processing | `BeforeScriptProcessed` | 7 | handler (+ listener 20) | `AfterScriptProcessed` | 15 | listener | Before: listeners then handlers; return `true` to skip processing this script and stop calling further handlers. After: called for every processed script, even when Before handlers were skipped; suspended scripts are skipped. |
-
-## Lifecycle pairs
-
-| Lifecycle | Begin / Enter | ID | Role | End / Leave | ID | Role | Description |
-|---|---|---:|---|---|---:|---|---|
-| Game session | `AfterGameStarted` | 0 | listener | `BeforeGameEnded` | 2 | listener | Game session started (`saveSlot` is `(DWORD)-1` if not started from save) / game session ended. |
-| Script lifetime | `AfterScriptRegistered` | 5 | listener | `BeforeScriptUnregistered` | 6 | listener | Registered: called after script creation. Unregistered: called before script deletion. |
-| Script collection | `AfterScriptsLoaded` | 3 | listener | `AfterScriptsUnloaded` | 4 | listener | Loaded: scripts loaded. Unloaded: called after all scripts have been deleted; script pointers are no longer valid. |
 
 ## Single events
 
@@ -37,6 +30,9 @@ Single events have no Before/After counterpart.
 
 | Event | ID | Role | Description |
 |---|---:|---|---|
+| `AfterGameStarted` | 0 | listener | Game session started (`saveSlot` is `(DWORD)-1` if not started from save). |
+| `AfterScriptRegistered` | 5 | listener | Called after a custom script is registered. |
+| `BeforeScriptUnregistered` | 6 | listener | Called before a custom script is deleted/unregistered. |
 | `AfterConfigChanged` | 16 | listener | Configuration value updated. |
 | `AfterMessageLogged` | 12 | listener | Log message emitted (`eLogLevel`, message text). |
 | `AfterScriptTextDrawn` | 10 | listener | Script text draw callback; receives `bool beforeFade`. |
@@ -53,8 +49,7 @@ All callbacks use the `WINAPI` calling convention. Listener callbacks return `vo
 | `AfterGameStarted` | 0: `void WINAPI(DWORD saveSlot)` | — |
 | `BeforeGameProcessed` | 1: `void WINAPI()` | — |
 | `BeforeGameEnded` | 2: `void WINAPI()` | — |
-| `AfterScriptsLoaded` | 3: `void WINAPI()` | — |
-| `AfterScriptsUnloaded` | 4: `void WINAPI()` | — |
+| `AfterGameEnded` | 4: `void WINAPI()` | — |
 | `AfterScriptRegistered` | 5: `void WINAPI(CRunningScript* pScript)` | — |
 | `BeforeScriptUnregistered` | 6: `void WINAPI(CRunningScript* pScript)` | — |
 | `BeforeScriptProcessed` | 20: `void WINAPI(CRunningScript* pScript)` | 7: `bool WINAPI(CRunningScript* pScript)` |
@@ -137,7 +132,7 @@ Handlers must return the event's default value when not handling it; any other r
 - Duplicate registration of the same function for the same ID is ignored; removing a missing function is a no-op.
 - Invalid IDs and null function pointers are rejected with a log trace.
 - Registration/removal during an active dispatch is queued and applied when the outermost dispatch returns. Callbacks added during a dispatch miss that dispatch; removals take effect after it. A callback can safely unregister itself.
-- Dispatch is nested-safe.
+- Dispatch is nested-safe: nested dispatch of a different event is allowed. Re-entrant dispatch of the same event is suppressed 
 
 ## Typed API wrappers
 
